@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: diffdx
+    runtime: python
+    plan: free
+    buildCommand: pip install -e .
+    startCommand: uvicorn diffdx.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
